@@ -1,17 +1,14 @@
 /* Opening: one day at a time, each floods the screen in a brand pastel */
 .week { --u: min(100vw / 1440, max(100svh, 540px) / 900); position: relative; height: 100svh; min-height: 540px; overflow: hidden; background: #f6dc95; color: var(--color-ink); touch-action: pan-y; user-select: none; -webkit-user-select: none; }
-.stage, .slide { position: absolute; inset: 0; }
+.stage, .slide, .inner { position: absolute; inset: 0; }
 .slide { overflow: hidden; background: var(--bg); visibility: hidden; }
 .slide.on { visibility: visible; z-index: 2; }
 .slide.in { visibility: visible; z-index: 1; }
 .layer { position: absolute; left: 50%; top: 50%; width: calc(1440 * var(--u)); height: calc(900 * var(--u)); margin: calc(-450 * var(--u)) 0 0 calc(-720 * var(--u)); }
 .word { position: absolute; left: 50%; top: calc(var(--wy, 400) * var(--u)); translate: -50% -54%; font: 600 calc(var(--fs) * var(--ws, 1) * var(--u)) / 1 var(--font-display); letter-spacing: -0.035em; white-space: nowrap; color: var(--color-card); }
 .p { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); max-width: none; height: auto; rotate: var(--r); pointer-events: none; }
-.fit, .near { filter: drop-shadow(0 calc(14 * var(--u)) calc(16 * var(--u)) rgb(43 36 32 / 0.24)); }
-.mid { filter: blur(calc(1.5 * var(--u))); }
-.far { filter: blur(calc(8 * var(--u))); opacity: 0.8; }
-.near, .mid, .far { animation: bob 4.2s ease-in-out var(--d) infinite alternate; }
-@keyframes bob { from { transform: translateY(calc(-7 * var(--u))) rotate(-2.5deg); } to { transform: translateY(calc(7 * var(--u))) rotate(2.5deg); } }
+.near, .mid, .far { animation: bob 5s ease-in-out var(--d) infinite alternate; }
+@keyframes bob { from { transform: translateY(calc(-6 * var(--u))) rotate(-1.5deg); } to { transform: translateY(calc(6 * var(--u))) rotate(1.5deg); } }
 .hook { position: absolute; left: calc(612 * var(--u)); top: calc(112 * var(--u)); width: calc(216 * var(--u)); color: var(--color-accent); clip-path: inset(0 0 34% 0); }
 .note { position: absolute; right: calc(866 * var(--u)); top: calc(232 * var(--u)); rotate: -6deg; padding: 22px 18px 12px; border-radius: 10px; background: var(--color-accent); color: var(--color-accent-ink); font-size: max(13px, calc(16 * var(--u))); line-height: 1.35; white-space: nowrap; box-shadow: 0 6px 14px var(--color-shade); }
 .note::before { content: ""; position: absolute; left: 50%; top: 8px; width: 8px; height: 8px; translate: -50% 0; border-radius: 50%; background: var(--bg); }
