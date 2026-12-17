@@ -23,8 +23,9 @@ button { font: inherit; color: inherit; border: 0; cursor: pointer; }
 
 /* clothes on hangers: sizes are in em, so one font-size scales the lot */
 .h, .st { position: relative; flex: none; } .h img, .st img { position: absolute; height: auto; pointer-events: none; -webkit-user-drag: none; }
-.h { transform-origin: 50% 0.04em; } .hk { position: absolute; top: 0; color: var(--clay); } .hk .mk { width: 100%; }
-.clip::before, .clip::after { content: ""; position: absolute; z-index: 2; top: 0.35em; left: 24%; width: 0.05em; height: 0.12em; border-radius: 0.015em; background: #7a3a26; } .clip::after { left: auto; right: 24%; }
+.hk { position: absolute; top: 0; width: 0.6em; color: var(--clay); } .hk svg { width: 100%; overflow: visible; }
+.tuck { clip-path: inset(-10% -10% 54% -10%); } /* only the hook shows above a collar */
+.h i, .g i { position: absolute; z-index: 2; width: 0.05em; height: 0.13em; margin-left: -0.025em; border-radius: 0.015em; background: #7a3a26; }
 
 /* 1. the pile */
 .hero { position: relative; height: 100svh; min-height: 340px; overflow: hidden; background: var(--butter); }
@@ -40,7 +41,7 @@ button { font: inherit; color: inherit; border: 0; cursor: pointer; }
 .hero .rail { top: var(--rail, 92px); transform-origin: 100% 50%; transition: transform 0.7s var(--out); } .js [data-state="mess"] .rail { transform: scaleX(0); }
 .pile { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
 .g { position: absolute; left: 0; top: 0; will-change: transform; pointer-events: auto; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; } .g:active { cursor: grabbing; }
-.g img { position: absolute; height: auto; pointer-events: none; } .g .hk { opacity: 0; transition: opacity 0.25s; } .g.up .hk { opacity: 1; } .g.clip::before, .g.clip::after { content: none; }
+.g img { position: absolute; height: auto; pointer-events: none; } .g .hk, .g i { opacity: 0; transition: opacity 0.25s; } .g.up .hk, .g.up i { opacity: 1; }
 .call { position: absolute; z-index: 20; left: 50%; top: var(--cy, 74%); translate: -50% -50%; display: flex; align-items: center; gap: 0.5em; padding: 0.62em 1.1em 0.68em 0.95em; border-radius: 99px; background: var(--clay); color: var(--cream); font: 650 clamp(1.75rem, 4vw, 3.5rem)/1 Fraunces, serif; letter-spacing: -0.03em; white-space: nowrap; box-shadow: 0 0.14em 0 #7a2d1a, 0 0.4em 0.8em rgb(43 36 32 / 0.35); transition: scale 0.3s var(--out), opacity 0.2s, visibility 0.3s, transform 0.12s; animation: nudge 3.6s 3s infinite; }
 .call .mk { width: 1.5em; } .call:hover { background: #b84c31; } .call:active { transform: translateY(0.1em); }
 @keyframes nudge { 0%, 84%, 100% { rotate: 0deg; } 87% { rotate: -3deg; } 90% { rotate: 3deg; } 93% { rotate: -2deg; } 96% { rotate: 1deg; } }
@@ -80,7 +81,7 @@ html:not(.js) .call, html:not(.js) .again, html:not(.js) .tip, html:not(.js) .me
 
 /* 6. what it won't do, then lights out */
 .not { background: var(--paper); padding-block: clamp(80px, 11vw, 170px); } .not li { font: 750 min(10.4vw, 168px)/0.98 Fraunces, serif; letter-spacing: -0.05em; text-wrap: balance; } .not li + li { margin-top: 0.1em; } .not li:nth-child(2) { color: var(--clay); } .not p { margin-top: 40px; max-width: 34em; font-size: 1.1875rem; }
-.night { position: relative; background: var(--night); color: var(--paper); padding: clamp(90px, 12vw, 170px) 0 36px; overflow: hidden; } .night .rail { top: 0; } .ready { position: absolute; right: 5vw; top: -2px; display: flex; font-size: min(26vw, 380px); filter: brightness(0.62) saturate(0.85); } .ready .h + .h { margin-left: -0.2em; }
+.night { position: relative; background: var(--night); color: var(--paper); padding: clamp(90px, 12vw, 170px) 0 36px; overflow: hidden; } .night .rail { top: 0; } .ready { position: absolute; right: 5vw; top: -2px; display: flex; font-size: min(26vw, 380px); } .ready img { filter: brightness(0.66) saturate(0.85); } .ready .h + .h { margin-left: -0.2em; }
 .night h2 { font-size: min(19vw, 330px); position: relative; } .night .big { margin-top: 1em; } .smile { width: clamp(110px, 13vw, 200px); height: auto; margin-bottom: 20px; filter: brightness(0) invert(0.92) sepia(0.3); transform-origin: 60% 6%; animation: rock 4s ease-in-out infinite alternate; } @keyframes rock { from { rotate: -7deg; } to { rotate: 7deg; } }
 .night nav { display: flex; flex-wrap: wrap; gap: 4px 28px; align-items: center; margin-top: clamp(60px, 9vw, 130px); font-size: 1rem; } .night nav a { display: inline-flex; align-items: center; min-height: 44px; } .night nav span { margin-left: auto; }
 

@@ -14,7 +14,7 @@ const LOOKS = [
 ];
 const EXTRA = ['lilac', 'puffer', 'jeans', 'floraldress', 'breton', 'cable', 'straw', 'pinktrousers', 'olive', 'puff', 'ginghamskirt', 'pinkblazer', 'scarf', 'boots', 'gingham', 'rustdress', 'cream', 'leather', 'floral', 'pinkbag', 'chore', 'shorts', 'flats', 'ivoryblazer', 'wrap', 'satin', 'contrast', 'shades', 'trench', 'silk', 'bluestripe', 'brownloafers'];
 const size = (n) => { const [w, h, k] = PIECES[n]; return TALL[k] ? [TALL[k] * w / h, TALL[k]] : [WIDE[k], WIDE[k] * h / w]; };
-const hung = (k) => k in TALL || k === 'shorts', clipped = (k) => k === 'bottom' || k === 'shorts';
+const hung = (k) => k in TALL || k === 'shorts';
 
 let W, H, uPile, uHang, uMax, small, railY, zone;
 const engine = Engine.create({ enableSleeping: true, gravity: { x: 0, y: 1.25 } });
@@ -32,16 +32,17 @@ function make(n) {
   const [w0, h0, kind] = PIECES[n], [a, b] = size(n), el = document.createElement('div'), img = new Image();
   el.className = 'g'; img.src = `img/c/${n}.webp`; img.alt = ''; img.draggable = false; el.append(img);
   const p = { n, el, img, kind, a, b, x: 0, y: 0, r: 0, s: 1, vx: 0, vy: 0, vr: 0, vs: 0, mode: 'off', m: MARGIN / w0 * a };
-  if (hung(kind)) {
-    p.hw = clipped(kind) ? 0.62 : Math.min(0.62, a * 0.66); p.gt = p.hw * 0.7037 * (clipped(kind) ? 0.9 : 0.47);
-    p.hook = document.createElement('span'); p.hook.className = 'hk'; p.hook.innerHTML = '<svg class="mk" viewBox="0 0 648 456"><use href="#mark"/></svg>'; el.prepend(p.hook);
+  if (hung(kind)) { // where this garment's collar or waistband meets the hanger
+    [p.cx, p.gt, p.clip] = PIECES[n].slice(3);
+    p.hook = document.createElement('span'); p.hook.className = p.clip ? 'hk' : 'hk tuck'; p.hook.innerHTML = '<svg viewBox="0 0 648 456"><use href="#hang"/></svg>'; el.prepend(p.hook);
+    p.clips = p.clip > 0 ? [-1, 1].map((d) => { const i = document.createElement('i'); i.style.left = `${p.cx + d * p.clip}em`; i.style.top = '-0.06em'; el.append(i); return i; }) : [];
   }
   fit(p); grab(p); pieces.set(n, p); return p;
 }
 function fit(p) { // drawn at its largest size, then scaled down, so it stays sharp
-  const u = uMax; p.el.style.width = `${p.a * u}px`; p.el.style.height = `${p.b * u}px`;
+  const u = uMax; p.el.style.fontSize = `${u}px`; p.el.style.width = `${p.a * u}px`; p.el.style.height = `${p.b * u}px`;
   Object.assign(p.img.style, { left: `${-p.m * u}px`, top: `${-p.m * u}px`, width: `${(p.a + 2 * p.m) * u}px` });
-  if (p.hook) Object.assign(p.hook.style, { width: `${p.hw * u}px`, left: `${(p.a - p.hw) / 2 * u}px`, top: `${-p.gt * u}px` });
+  if (p.hook) Object.assign(p.hook.style, { left: `${p.cx - 0.6 * 354 / 648}em`, top: `${-p.gt}em` });
 }
 const draw = (p) => { p.el.style.transform = `translate3d(${(p.x - p.a * uMax / 2).toFixed(1)}px, ${(p.y - p.b * uMax / 2).toFixed(1)}px, 0) rotate(${p.r.toFixed(4)}rad) scale(${p.s.toFixed(4)})`; };
 const show = (p) => { if (!p.el.isConnected) pile.append(p.el); };
@@ -76,7 +77,7 @@ function mess() {
 function slots(l) { // where each piece of a look hangs
   const u = uHang, out = [], ws = l.hang.map((n) => size(n)[0]), lap = 0.12, total = ws.reduce((a, b) => a + b, 0) - lap * (ws.length - 1);
   const k = Math.min(1, (zone[1] - zone[0]) / u / (total + 0.04)), v = u * k; let x = (zone[0] + zone[1]) / 2 - total * v / 2, tallest = 0;
-  l.hang.forEach((n, i) => { const p = pieces.get(n) || make(n); out.push({ p, hx: x + ws[i] * v / 2, hy: railY + 2, len: (p.gt + p.b / 2) * v, s: v / uMax }); tallest = Math.max(tallest, (p.gt + p.b) * v); x += (ws[i] - lap) * v; });
+  l.hang.forEach((n, i) => { const p = pieces.get(n) || make(n); out.push({ p, hx: x + p.cx * v, hy: railY + 2, off: (p.a / 2 - p.cx) * v, len: (p.gt + p.b / 2) * v, s: v / uMax }); tallest = Math.max(tallest, (p.gt + p.b) * v); x += (ws[i] - lap) * v; });
   const base = railY + tallest + u * (small ? 0.1 : 0.3); let fx = (zone[0] + zone[1]) / 2 + total * v * (small ? 0.5 : 0.36);
   [...l.floor].reverse().forEach((n) => { const p = pieces.get(n) || make(n), s = v * (small ? 0.85 : 1); fx -= p.a * s / 2; out.push({ p, fx, fy: base - p.b * s / 2, s: s / uMax }); fx -= p.a * s / 2 + v * 0.08; });
   hero.style.setProperty('--tx', small ? `${W * 0.04}px` : `${W * 0.17}px`); hero.style.setProperty('--ty', `${small ? Math.min(railY + tallest * 0.72, $('.done').offsetTop - 128) : railY + 52}px`);
@@ -101,7 +102,7 @@ function sort(i) {
   timers.push(setTimeout(() => { const b = document.createElement('b'); b.textContent = LOOKS[i].name; tip.replaceChildren(b, LOOKS[i].note); tip.classList.remove('off'); }, calm ? 0 : 950));
   go();
 }
-function target(p) { const g = p.goal; return g.hx ? [g.hx - Math.sin(p.angle) * g.len, g.hy + Math.cos(p.angle) * g.len, p.angle] : [g.fx, g.fy, 0]; }
+function target(p) { const g = p.goal; return g.hx ? [g.hx - Math.sin(p.angle) * g.len + Math.cos(p.angle) * g.off, g.hy + Math.cos(p.angle) * g.len + Math.sin(p.angle) * g.off, p.angle] : [g.fx, g.fy, 0]; }
 function settle(p) { [p.x, p.y, p.r] = target(p); p.s = p.goal.s; }
 function follow(p) { p.x = p.body.position.x; p.y = p.body.position.y; p.r = p.body.angle; draw(p); }
 function fly(p, dt) {
