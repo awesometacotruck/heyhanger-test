@@ -150,6 +150,9 @@ let w0 = innerWidth; addEventListener('resize', () => { if (innerWidth === w0) r
 [...EXTRA, ...LOOKS.flatMap((l) => [...l.hang, ...l.floor])].forEach((n) => pieces.has(n) || make(n));
 Promise.race([Promise.allSettled([document.fonts.ready, ...[...pieces.values()].map((p) => p.img.decode())]), new Promise((r) => setTimeout(r, 2500))]).then(() => hero.dataset.state === 'mess' && mess());
 
+// Unpack the pictures further down one at a time, so the first scroll never waits for them.
+addEventListener('load', async () => { for (const i of $$('main section:not(.hero) img, .night img')) { await i.decode().catch(() => {}); await new Promise((r) => setTimeout(r, 30)); } });
+
 // The rest of the page follows the scroll.
 const tapes = $$('.tape > div'), week = $('.week'), track = $('.track'), racks = $$('.week .h');
 let y = scrollY, sway = 0, swing = 0, queued = false;

@@ -61,7 +61,7 @@ html:not(.js) .call, html:not(.js) .again, html:not(.js) .tip, html:not(.js) .me
 .track { position: absolute; inset: auto auto 0 0; display: flex; height: 70svh; will-change: transform; padding-inline: 8vw 20vw; } .track::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 8px; background: var(--clay); }
 .day { position: relative; flex: none; width: max(56vw, 102svh); } .day h3 { position: absolute; left: 0; bottom: 0.08em; font-size: min(15vw, 24svh); color: var(--cream); white-space: nowrap; }
 .rack { position: absolute; left: 4%; top: -2px; display: flex; font-size: 34svh; } .rack .h { margin-right: -0.16em; } .rack .floor { position: absolute; left: 62%; top: 1.62em; display: flex; } .day .note { position: absolute; left: 60%; top: 42svh; --hole: var(--sky); }
-.week .h { rotate: calc(var(--sw, 0) * var(--r)); }
+.week .h { will-change: transform; }
 
 /* 4. put the coat down */
 .buy { position: relative; z-index: 2; background: var(--blush); color: var(--clay); padding-block: clamp(80px, 12vw, 180px); overflow: hidden; } .buy h2 { font-size: min(17.5vw, 290px); } .buy .big, figcaption { color: var(--ink); } .buy .big { max-width: 26em; margin: clamp(40px, 5vw, 72px) 0 0 auto; }
