@@ -4,7 +4,7 @@ const { Engine, Bodies, Body, Composite, Constraint } = Matter;
 const $ = (q, e = document) => e.querySelector(q), $$ = (q, e = document) => [...e.querySelectorAll(q)];
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const hero = $('.hero'), pile = $('.pile'), tip = $('.tip'), call = $('.call'), plans = $('.plans');
-const MARGIN = 22, TALL = { top: 1, coat: 1.42, bottom: 1.46, dress: 1.56 }, WIDE = { shorts: 0.74, shoe: 0.6, bag: 0.6, small: 0.42 };
+const MARGIN = 49, TALL = { top: 1, coat: 1.42, bottom: 1.46, dress: 1.56 }, WIDE = { shorts: 0.74, shoe: 0.6, bag: 0.6, small: 0.42 };
 const LOOKS = [
   { name: 'Office, raining', note: '46° and rain. Wool coat, and not the suede boots.', hang: ['rust', 'turtle', 'trousers'], floor: ['loafers', 'tote'] },
   { name: 'First date', note: 'The dress made an effort. The jacket says you didn’t.', hang: ['moto', 'slip'], floor: ['heels'] },
